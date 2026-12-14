@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BharatKart — Smart Online Store</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f97316;
+      --green: #16a34a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 80px;
+    }
+
+    /* Top Offer Strip */
+    .top-strip {
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: center;
+      font-size: 12px;
+      padding: 8px 12px;
+      letter-spacing: 0.2px;
+    }
+    .top-strip span {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .logo span {
+      color: var(--text);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      max-width: 460px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .search-box input:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .cart-btn:hover {
+      background: var(--primary-dark);
+    }
+    .cart-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #3b82f6 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 {
+      font-size: clamp(22px, 4vw, 32px);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      font-size: 14px;
+      opacity: 0.92;
+      max-width: 520px;
+      margin-bottom: 14px;
+    }
+    .hero-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Ad Slot (Optional Google AdSense / Adsterra Banner) */
+    .ad-slot {
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .cat-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-img {
+      height: 175px;
+      background: #f1f5f9;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .badge-off {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--green);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .badge-type {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .card-rating {
+      font-size: 12px;
+      color: #d97706;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+      margin-top: auto;
+    }
+    .price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .mrp {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      flex: 1;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+    .btn-affiliate {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-affiliate:hover {
+      background: #ea580c;
+    }
+
+    /* Trust Features */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .trust-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .trust-icon {
+      font-size: 24px;
+    }
+    .trust-item h4 {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    .trust-item p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Cart Drawer & Checkout Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 200;
+      display: none;
+      justify-content: flex-end;
+    }
+    .overlay.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+    }
+    .drawer-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item-info h4 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .cart-item-info p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .promo-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .promo-box input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+    .promo-box button {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .form-section {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .form-section h4 {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .form-group {
+      margin-bottom: 10px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .drawer-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 800;
+      margin: 10px 0 14px;
+    }
+
+    .checkout-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-upi {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 300;
+      transition: transform 0.25s ease;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    Use Code <span>FIRST10</span> for extra 10% OFF &bull; Free Delivery above ₹499
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo" id="storeLogo">🛒 <span>BharatKart</span></a>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search earbuds, watch, hoodie, notes..." />
+      </div>
+      <button class="cart-btn" id="openCartBtn">
+        Cart <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1 id="heroTitle">Trending Deals, Direct to You</h1>
+        <p id="heroSubtitle">Best budget gadgets, fashion &amp; digital bundles at wholesale prices. Instant UPI payment &amp; fast WhatsApp order support.</p>
+        <div class="hero-pills">
+          <span class="hero-pill">⚡ Instant UPI Checkout</span>
+          <span class="hero-pill">💬 WhatsApp Order Tracking</span>
+          <span class="hero-pill">🔥 Verified Best Deals</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD MONETIZATION SLOT: Jab traffic aaye toh yahan Google AdSense ya Adsterra banner script paste karein -->
+    <div class="ad-slot" id="adSlot">
+      📢 Sponsored Banner Space (Replace with Google AdSense / Adsterra code or remove if not needed)
+    </div>
+
+    <div class="categories" id="categoryBar"></div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <section class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon">💳</div>
+        <div>
+          <h4>100% Safe UPI</h4>
+          <p>Pay via Paytm, PhonePe, GPay, BHIM</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🚚</div>
+        <div>
+          <h4>Pan-India Delivery</h4>
+          <p>Fast dispatch within 24–48 hours</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">💬</div>
+        <div>
+          <h4>Direct WhatsApp Help</h4>
+          <p>Instant support for every order</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🏷️</div>
+        <div>
+          <h4>Best Price Guarantee</h4>
+          <p>Direct factory &amp; top affiliate deals</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> <span id="footerStoreName">BharatKart</span>. All rights reserved.</p>
+  </footer>
+
+  <!-- Cart & Checkout Drawer -->
+  <div class="overlay" id="cartOverlay">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>Your Cart</h3>
+        <button class="close-btn" id="closeCartBtn">&times;</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="cartItems"></div>
+
+        <div class="promo-box">
+          <input type="text" id="promoInput" placeholder="Promo code (FIRST10)" />
+          <button id="applyPromoBtn">Apply</button>
+        </div>
+        <p id="promoMsg" style="font-size:12px; margin-top:6px; color:#16a34a;"></p>
+
+        <div class="form-section">
+          <h4>Delivery Details (for WhatsApp Order)</h4>
+          <div class="form-group">
+            <input type="text" id="custName" placeholder="Full Name *" />
+          </div>
+          <div class="form-group">
+            <input type="tel" id="custPhone" placeholder="Mobile Number (10 digits) *" />
+          </div>
+          <div class="form-group">
+            <textarea id="custAddress" rows="2" placeholder="Full Address with Pincode *"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subTotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Discount</span>
+          <span id="discountAmt" style="color:#16a34a;">-₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span id="deliveryFee">₹0</span>
+        </div>
+        <div class="summary-total">
+          <span>Total Payable</span>
+          <span id="grandTotal">₹0</span>
+        </div>
+
+        <div class="checkout-btns">
+          <button class="btn-upi" id="payUpiBtn">⚡ Pay Now via UPI App</button>
+          <button class="btn-wa" id="orderWaBtn">💬 Confirm Order on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Added to cart!</div>
+
+  <script>
+    /* ============================================================
+       1. APNA STORE SETUP YAHAN EDIT KAREIN (SIRF YEH CHANGE KARNA HAI)
+       ============================================================ */
+    const STORE_CONFIG = {
+      storeName: "BharatKart",
+      whatsappNumber: "919876543210", // Apna 10-digit WhatsApp number '91' ke saath dalein (bina + ke)
+      upiId: "yourname@upi",          // Apni real UPI ID dalein (Paytm / PhonePe / BHIM)
+      upiPayeeName: "BharatKart",     // UPI app mein jo naam dikhega
+      freeDeliveryAbove: 499,
+      deliveryCharge: 49,
+      promoCode: "FIRST10",
+      promoDiscountPercent: 10
+    };
+
+    /* ============================================================
+       2. PRODUCTS LIST (Direct Selling + Affiliate Dono Supported Hain)
+       - type: "direct"    => Customer Cart mein add karke UPI/WhatsApp se kharidega (Reselling / Dropshipping / Apna product)
+       - type: "affiliate" => Customer sidha aapke Amazon/Flipkart/Meesho affiliate link par jayega & aapko commission milega
+       - image: Real image URL ("https://...") dal sakte hain, khali chhodne par built-in icon dikhega
+       ============================================================ */
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "ProBass TWS Wireless Earbuds (40H Playtime)",
+        category: "Electronics",
+        price: 799,
+        mrp: 1999,
+        rating: "4.6 ★ (312)",
+        type: "direct",
+        image: "",
+        icon: "🎧",
+        bg: "#dbeafe"
+      },
+      {
+        id: 2,
+        name: "UltraFit Bluetooth Calling Smart Watch",
+        category: "Electronics",
+        price: 1199,
+        mrp: 2999,
+        rating: "4.5 ★ (218)",
+        type: "affiliate",
+        affiliateLink: "https://www.amazon.in/", // Yahan apna Amazon / EarnKaro affiliate link dalein
+        affiliateLabel: "Buy on Amazon",
+        image: "",
+        icon: "⌚",
+        bg: "#ffedd5"
+      },
+      {
+        id: 3,
+        name: "Premium Oversized Streetwear Hoodie (Black)",
+        category: "Fashion",
+        price: 649,
+        mrp: 1499,
+        rating: "4.7 ★ (184)",
+        type: "direct",
+        image: "",
+        icon: "🧥",
+        bg: "#f3e8ff"
+      },
+      {
+        id: 4,
+        name: "RGB Wired Gaming Mouse (3200 DPI)",
+        category: "Accessories",
+        price: 399,
+        mrp: 899,
+        rating: "4.4 ★ (140)",
+        type: "affiliate",
+        affiliateLink: "https://www.flipkart.com/", // Yahan apna Flipkart / EarnKaro affiliate link dalein
+        affiliateLabel: "Buy on Flipkart",
+        image: "",
+        icon: "🖱️",
+        bg: "#dcfce7"
+      },
+      {
+        id: 5,
+        name: "100+ Viral Reels Editing Pack & LUTs (Instant PDF/Drive)",
+        category: "Digital",
+        price: 99,
+        mrp: 499,
+        rating: "4.9 ★ (96)",
+        type: "direct",
+        image: "",
+        icon: "🎬",
+        bg: "#fef9c3"
+      },
+      {
+        id: 6,
+        name: "10000mAh Fast Charging Pocket Power Bank",
+        category: "Electronics",
+        price: 899,
+        mrp: 1799,
+        rating: "4.5 ★ (265)",
+        type: "direct",
+        image: "",
+        icon: "🔋",
+        bg: "#e0e7ff"
+      }
+    ];
+
+    /* ============================================================
+       3. APP LOGIC (Isko edit karne ki zaroorat nahi hai)
+       ============================================================ */
+    let cart = JSON.parse(localStorage.getItem("bk_cart") || "[]");
+    let activeCategory = "All";
+    let promoApplied = false;
+
+    // Set store names
+    document.title = STORE_CONFIG.storeName + " — Online Store";
+    document.getElementById("storeLogo").innerHTML = `🛒 <span>${STORE_CONFIG.storeName}</span>`;
+    document.getElementById("footerStoreName").textContent = STORE_CONFIG.storeName;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function saveCart() {
+      localStorage.setItem("bk_cart", JSON.stringify(cart));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+    }
+
+    function renderCategories() {
+      const cats = ["All", ...new Set(PRODUCTS.map(p => p.category))];
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = cats.map(c => `
+        <button class="cat-btn ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productGrid");
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:#64748b; grid-column:1/-1; text-align:center; padding:40px 0;">No products found.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        const visual = p.image
+          ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />`
+          : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${p.bg || '#f1f5f9'};font-size:64px;">${p.icon || '📦'}</div>`;
+
+        const actionBtn = p.type === "affiliate"
+          ? `<a href="${p.affiliateLink}" target="_blank" rel="noopener noreferrer" class="btn btn-affiliate">${p.affiliateLabel || 'Check Deal ↗'}</a>`
+          : `<button class="btn btn-primary" onclick="addToCart(${p.id})">Add to Cart</button>`;
+
+        const typeBadge = p.type === "affiliate" ? "Partner Deal" : "Direct Order";
+
+        return `
+          <div class="card">
+            <div class="card-img">
+              ${visual}
+              <span class="badge-off">${off}% OFF</span>
+              <span class="badge-type">${typeBadge}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${p.category}</div>
+              <div class="card-title">${p.name}</div>
+              <div class="card-rating">${p.rating}</div>
+              <div class="price-row">
+                <span class="price">₹${p.price}</span>
+                <span class="mrp">₹${p.mrp}</span>
+              </div>
+              <div class="card-actions">${actionBtn}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+      }
+      saveCart();
+      showToast("Added to Cart!");
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function getTotals() {
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const discount = promoApplied ? Math.round(subtotal * (STORE_CONFIG.promoDiscountPercent / 100)) : 0;
+      const afterDiscount = subtotal - discount;
+      const delivery = (afterDiscount === 0 || afterDiscount >= STORE_CONFIG.freeDeliveryAbove) ? 0 : STORE_CONFIG.deliveryCharge;
+      const total = afterDiscount + delivery;
+      return { subtotal, discount, delivery, total };
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:#64748b; padding:30px 0;">Your cart is empty. Add products to order!</p>`;
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <p>₹${item.price} &times; ${item.qty} = <strong>₹${item.price * item.qty}</strong></p>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const { subtotal, discount, delivery, total } = getTotals();
+      document.getElementById("subTotal").textContent = `₹${subtotal}`;
+      document.getElementById("discountAmt").textContent = `-₹${discount}`;
+      document.getElementById("deliveryFee").textContent = delivery === 0 ? "FREE" : `₹${delivery}`;
+      document.getElementById("grandTotal").textContent = `₹${total}`;
+    }
+
+    // Promo Code
+    document.getElementById("applyPromoBtn").addEventListener("click", () => {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const msg = document.getElementById("promoMsg");
+      if (code === STORE_CONFIG.promoCode) {
+        promoApplied = true;
+        msg.style.color = "#16a34a";
+        msg.textContent = `Code ${code} applied! (${STORE_CONFIG.promoDiscountPercent}% OFF)`;
+        renderCart();
+      } else {
+        promoApplied = false;
+        msg.style.color = "#dc2626";
+        msg.textContent = "Invalid promo code. Try " + STORE_CONFIG.promoCode;
+        renderCart();
+      }
+    });
+
+    // UPI Payment Deep Link
+    document.getElementById("payUpiBtn").addEventListener("click", () => {
+      if (cart.length === 0) return showToast("Cart is empty!");
+      const { total } = getTotals();
+      const note = encodeURIComponent(`Order from ${STORE_CONFIG.storeName}`);
+      const payee = encodeURIComponent(STORE_CONFIG.upiPayeeName);
+      const upiUrl = `upi://pay?pa=${STORE_CONFIG.upiId}&pn=${payee}&am=${total}&cu=INR&tn=${note}`;
+      window.location.href = upiUrl;
+    });
+
+    // WhatsApp Order Confirmation
+    document.getElementById("orderWaBtn").addEventListener("click", () => {
+      if (cart.length === 0) return showToast("Cart is empty!");
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+
+      if (!name || !phone || !address) {
+        return showToast("Please fill Name, Phone & Address!");
+      }
+
+      const { subtotal, discount, delivery, total } = getTotals();
+      let itemsText = cart.map((i, idx) => `${idx + 1}. ${i.name} (x${i.qty}) - ₹${i.price * i.qty}`).join("\n");
+
+      const message =
+        `🛍️ *New Order — ${STORE_CONFIG.storeName}*\n\n` +
+        `*Items:*\n${itemsText}\n\n` +
+        `Subtotal: ₹${subtotal}\n` +
+        `Discount: -₹${discount}\n` +
+        `Delivery: ${delivery === 0 ? "FREE" : "₹" + delivery}\n` +
+        `*Total Payable: ₹${total}*\n\n` +
+        `*Customer Details:*\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Address: ${address}`;
+
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank");
+    });
+
+    // Drawer Controls
+    const overlay = document.getElementById("cartOverlay");
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCart();
+      overlay.classList.add("open");
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => overlay.classList.remove("open"));
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.remove("open");
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+    // Init
+    updateCartBadge();
+    renderCategories();
+    renderProducts();
+  </script>
+</body>
+</html>
